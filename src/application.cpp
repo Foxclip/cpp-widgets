@@ -29,7 +29,7 @@ namespace fw {
             window.setSize((int)window_width, (int)window_height);
             window.setTitle(window_title);
         } else {
-            window.create((int)window_width, (int)window_height, window_title.c_str(), (int)antialiasing, minimized);
+            window.create((int)window_width, (int)window_height, window_title.c_str(), (int)antialiasing, minimized, false);
         }
         window.setVerticalSyncEnabled(vsync);
         onInit();
