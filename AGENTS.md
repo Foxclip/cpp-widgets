@@ -14,7 +14,7 @@
 - When running sandbox executable, launch it in foreground unless absolutely necessary by the nature of the task, or explicitly requested by the user
 - If you want to take a screenshot, use `--screenshot` flag
 
-# Debugging
+# Debugging on Windows
 
 - Run debug builds (tests, sandbox) under cdb (`C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe`) so crashes leave a symbolized stack: `cdb.exe -c "g; kv 40; q" <exe> <args> > log.txt 2>&1` — breaks only on fatal exceptions, dumps a 40-frame stack, then exits. No special build needed (cdb picks up the PDB next to the exe)
 - Tests: run in the foreground as usual. Sandbox: run in the background with output to a log file (it runs until the window is closed)
