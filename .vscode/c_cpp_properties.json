@@ -26,6 +26,29 @@
             "cStandard": "c17",
             "cppStandard": "c++20",
             "intelliSenseMode": "windows-msvc-x64"
+        },
+        {
+            "name": "Linux",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${workspaceFolder}/include",
+                "${workspaceFolder}/widget_tests/include",
+                "${workspaceFolder}/GLVX/include",
+                "${workspaceFolder}/GLVX/glfw/include",
+                "${workspaceFolder}/GLVX/glm",
+                "${workspaceFolder}/GLVX/freetype/include",
+                "${workspaceFolder}/GLVX/glad/include",
+                "${workspaceFolder}/logger/include",
+                "${workspaceFolder}/clip",
+                "${workspaceFolder}/widget_tests/test_lib/include"
+            ],
+            "defines": [
+                "__linux__"
+            ],
+            "compilerPath": "/usr/bin/g++",
+            "cStandard": "c17",
+            "cppStandard": "c++20",
+            "intelliSenseMode": "linux-gcc-x64"
         }
     ],
     "version": 4
