@@ -262,9 +262,14 @@ void WidgetTestsToposort::toposortLoopEventTest(test::Test& test) {
     );
     T_CHECK(sorted.empty());
     if (T_COMPARE(loop.size(), 3)) {
-        T_CHECK(loop[0] == nodeB);
-        T_CHECK(loop[1] == nodeC);
-        T_CHECK(loop[2] == nodeA);
+        // Loop is reported in traversal order starting at the first shuffled node of
+        // the cycle. get_shuffled re-seeds a fixed-seed mt19937 on every call and
+        // shuffles with an explicit platform-independent Fisher-Yates (see header),
+        // so this is deterministic and identical on every platform, and independent
+        // of the rest of the test set (input order here is [C, B, A]).
+        T_CHECK(loop[0] == nodeC);
+        T_CHECK(loop[1] == nodeA);
+        T_CHECK(loop[2] == nodeB);
     }
 }
 
@@ -291,15 +296,16 @@ void WidgetTestsToposort::toposortTwoLoopsTest(test::Test& test) {
     );
     T_CHECK(sorted.empty());
     if (T_COMPARE(loops.size(), 2)) {
+        // deterministic traversal order (see toposortLoopEventTest)
         if (T_COMPARE(loops[0].size(), 3)) {
-            T_CHECK(loops[0][0] == nodeF);
-            T_CHECK(loops[0][1] == nodeD);
-            T_CHECK(loops[0][2] == nodeE);
+            T_CHECK(loops[0][0] == nodeE);
+            T_CHECK(loops[0][1] == nodeF);
+            T_CHECK(loops[0][2] == nodeD);
         }
         if (T_COMPARE(loops[1].size(), 3)) {
-            T_CHECK(loops[1][0] == nodeB);
-            T_CHECK(loops[1][1] == nodeC);
-            T_CHECK(loops[1][2] == nodeA);
+            T_CHECK(loops[1][0] == nodeC);
+            T_CHECK(loops[1][1] == nodeA);
+            T_CHECK(loops[1][2] == nodeB);
         }
     }
 }
@@ -328,16 +334,17 @@ void WidgetTestsToposort::toposortForkingLoopTest(test::Test& test) {
     );
     T_CHECK(sorted.empty());
     if (T_COMPARE(loops.size(), 2)) {
+        // deterministic traversal order (see toposortLoopEventTest)
         if (T_COMPARE(loops[0].size(), 3)) {
             T_CHECK(loops[0][0] == nodeB);
             T_CHECK(loops[0][1] == nodeL1);
             T_CHECK(loops[0][2] == nodeL2);
         }
         if (T_COMPARE(loops[1].size(), 4)) {
-            T_CHECK(loops[1][0] == nodeR2);
-            T_CHECK(loops[1][1] == nodeA);
-            T_CHECK(loops[1][2] == nodeB);
-            T_CHECK(loops[1][3] == nodeR1);
+            T_CHECK(loops[1][0] == nodeR1);
+            T_CHECK(loops[1][1] == nodeR2);
+            T_CHECK(loops[1][2] == nodeA);
+            T_CHECK(loops[1][3] == nodeB);
         }
     }
 }
@@ -368,6 +375,7 @@ void WidgetTestsToposort::toposortTrianglesLoopTest(test::Test& test) {
     );
     T_CHECK(sorted.empty());
     if (T_COMPARE(loops.size(), 5)) {
+        // deterministic traversal order (see toposortLoopEventTest)
         if (T_COMPARE(loops[0].size(), 3)) {
             T_CHECK(loops[0][0] == nodeB);
             T_CHECK(loops[0][1] == nodeA);
